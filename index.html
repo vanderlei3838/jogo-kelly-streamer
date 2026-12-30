@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kell .A 🌸 Streamer — Batalhas Oficiais</title>
-<meta name="theme-color" content="#0a0820"><link rel="manifest" href="manifest.webmanifest?v=1">
+<meta name="theme-color" content="#0a0820"><link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#0a0820;font-family:Arial,Helvetica,sans-serif;color:#fff;user-select:none}
@@ -45,13 +45,28 @@ h1{margin:2px 0;font-size:34px;text-align:center;text-shadow:0 0 18px #ff2d95}
 #fasesGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;overflow:auto;padding:6px}
 .faseBtn{background:#171038;border:3px solid #00e5ff;color:#fff;border-radius:16px;padding:14px 0;font-size:19px;font-weight:900}
 .faseBtn.lock{opacity:.35;border-color:#666}
-</style></head><body><div id="app">
+
+#btnSom{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;z-index:50;background:#ffd54d;color:#171038;border:3px solid #fff;border-radius:999px;padding:9px 13px;font-weight:900;font-size:15px;box-shadow:0 6px 18px #000a}
+#btnPausa{background:#0009;color:#fff;border:2px solid #00e5ff;border-radius:999px;padding:6px 10px;font-weight:900}
+#duelo{display:flex;align-items:flex-end;justify-content:space-between;width:100%;height:100%;padding:58px 2px 34px;gap:4px}
+.lado{width:49%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
+.lado img{height:88%;max-width:100%;object-fit:contain}
+#dudaAvatar{height:72%;aspect-ratio:.72;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#3b1163,#17082e);border:4px solid #b388ff;border-radius:46% 46% 22px 22px;box-shadow:0 0 24px #7b1fa2;animation:bob 1.15s ease-in-out infinite}
+#dudaAvatar .rosto{font-size:92px;line-height:1}#dudaAvatar .cabelo{font-size:30px}
+.nomeLado{background:#000c;border:2px solid #ff2d95;padding:5px 12px;border-radius:999px;font-weight:900;font-size:17px;white-space:nowrap;margin-top:-8px;z-index:3}
+.nomeLado.duda{border-color:#b388ff}
+#vsMeio{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:#ffd54d;text-shadow:0 0 16px #ff2d95;z-index:4}
+#rodadaInfo{text-align:center;font-weight:900;color:#ffd54d;margin-top:5px;font-size:16px}
+.ataque{animation:ataque .45s ease}@keyframes ataque{50%{transform:translateX(18px) scale(1.06)}}
+.ataqueD{animation:ataqueD .45s ease}@keyframes ataqueD{50%{transform:translateX(-18px) scale(1.06)}}
+#jogo,#menu,#fasesTela{padding-top:calc(env(safe-area-inset-top) + 52px)}
+</style></head><body><button id="btnSom">🔊 Som ligado</button><div id="app">
 
 <div class="screen" id="menu">
   <div class="sub pink">🎵 BATALHAS OFICIAIS • LIVE</div>
   <h1>Kell .A 🌸 <span class="neon">Streamer</span></h1>
   <div class="sub">PK OFICIAL • Grupo VIP Presenteados Oficiais 👑</div>
-  <div id="menuKell"><img src="assets/kell-3.webp?v=1" alt="Kell .A"></div>
+  <div id="menuKell"><img src="assets/kell-3.webp?v=2" alt="Kell .A"></div>
   <button class="big" id="btnJogar">▶ ENTRAR NA LIVE — Fase 1</button>
   <button class="big alt" id="btnFases">🏆 Fases 1–10</button>
   <button class="big alt hidden" id="btnInstalar">📲 Instalar jogo</button>
@@ -65,16 +80,19 @@ h1{margin:2px 0;font-size:34px;text-align:center;text-shadow:0 0 18px #ff2d95}
 </div>
 
 <div class="screen hidden" id="jogo">
-  <div id="topo"><span id="live">🔴 LIVE</span><span class="pill cy" id="fasePill">Fase 1</span><span class="pill" id="segPill">👥 1.000</span><span class="pill gd" id="tempoPill">⏱ 60</span></div>
+  <div id="topo"><span id="live">🔴 LIVE</span><span class="pill cy" id="fasePill">Fase 1</span><span class="pill" id="segPill">👥 1.000</span><span class="pill gd" id="tempoPill">⏱ 60</span><button id="btnPausa">⏸ Pausar</button></div>
   <div id="pk">
     <div id="pkNomes"><span>🌸 Kell .A <span id="ptsK">0</span></span><span class="gold">VS ⚡</span><span><span id="ptsD">0</span> Duda Oliveira ✨</span></div>
     <div id="barra"><div id="barraK"></div><div id="barraD"></div></div>
-    <div class="sub" id="metaInfo" style="font-size:13px;margin-top:4px"></div>
+    <div id="rodadaInfo">Rodada 1 de 3 • Batalha PK valendo!</div><div class="sub" id="metaInfo" style="font-size:13px;margin-top:4px"></div>
   </div>
   <div id="palco">
     <div id="fala"><small id="falaQuem">KELL .A DIZ</small><span id="falaTxt">Oi, amores! Começou a live! 🌸</span></div>
-    <img id="kell" src="assets/kell-0.webp?v=1" alt="Kell .A">
-    <div id="nomeKell">Kell .A 🌸</div>
+    <div id="duelo">
+      <div class="lado" id="ladoKell"><img id="kell" src="assets/kell-0.webp?v=2" alt="Kell .A"><div class="nomeLado">Kell .A 🌸</div></div>
+      <div id="vsMeio">VS⚡</div>
+      <div class="lado" id="ladoDuda"><div id="dudaAvatar"><div class="cabelo">✨👑✨</div><div class="rosto">👩🏽</div><div style="font-size:42px">💜🎤</div></div><div class="nomeLado duda">Duda Oliveira ✨</div></div>
+    </div>
   </div>
   <div id="chat"></div>
   <div id="acoes">
@@ -86,7 +104,7 @@ h1{margin:2px 0;font-size:34px;text-align:center;text-shadow:0 0 18px #ff2d95}
 </div>
 
 <div class="screen hidden" id="fim"><div id="fimCard">
-  <img src="assets/kell-1.webp?v=1" alt="Kell .A comemorando">
+  <img src="assets/kell-1.webp?v=2" alt="Kell .A comemorando">
   <h1 id="fimTitulo" style="color:#d81b7a;text-shadow:none">🏆 Vitória na PK!</h1>
   <p class="sub" id="fimTxt" style="color:#171038"></p>
   <button class="big" id="btnProxima">▶ Próxima fase</button>
@@ -100,10 +118,36 @@ let fase=1,pts=0,ptsDuda=0,seg=1000,tempo=60,timer=null,spawn=null,chatT=null,po
 let prog=+localStorage.getItem("kellStreamerProg")||1;
 const AMIGOS=[["Rafa","Oi, Kell! Cheguei na live! 😍"],["Bia","Você tá linda hoje, Kell! 🌸"],["Mel","Mandei presente pra você! 🎁"],["Téo","Bora vencer essa PK! ⚡"],["Luna","Grupo VIP presente! 👑"],["Gael","Coração pra Kell! ❤️"],["Nina","Sua live é a melhor! ✨"],["Pedro","Segue a Kell, gente! 👥"]];
 const RESPOSTAS=["Obrigada, amor! 🌸","Vocês são tudo pra mim! ❤️","Bora, Grupo VIP! 👑","Manda coração, gente! 💖","Amo vocês! 😘"];
-let amigoI=0;
+let amigoI=0,rodada=1,combo=1,pausado=false,eventoAte=0;
+// ===== SOM DE VERDADE (WebAudio, destrava no 1º toque) =====
+let AC=null,master=null,somLigado=true,musicaTimer=null,passo=0;
+function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination)}if(AC.state==="suspended")AC.resume();return AC}
+function nota(f,t0,dur,tipo="sine",vol=.18){if(!somLigado)return;const ac=audio(),o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+dur);o.connect(g);g.connect(master);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+dur+.02)}
+function efeito(nome){if(!somLigado)return;audio();
+ if(nome==="coracao"){nota(880,0,.18,"sine",.22);nota(1318,.09,.25,"sine",.22)}
+ if(nome==="presente"){ [523,659,784,1046].forEach((f,i)=>nota(f,i*.08,.22,"triangle",.24)) }
+ if(nome==="flor"){ [784,988,1175].forEach((f,i)=>nota(f,i*.07,.3,"sine",.2)) }
+ if(nome==="danca"){ [392,523,659,784,659,523].forEach((f,i)=>nota(f,i*.11,.2,"square",.10)) }
+ if(nome==="pegar"){nota(1046,0,.12,"triangle",.22);nota(1568,.07,.18,"triangle",.2)}
+ if(nome==="duda"){nota(330,0,.2,"sawtooth",.10);nota(262,.12,.25,"sawtooth",.10)}
+ if(nome==="rodada"){ [659,784,988].forEach((f,i)=>nota(f,i*.1,.25,"triangle",.22)) }
+ if(nome==="vitoria"){ [523,659,784,1046,784,1046,1318].forEach((f,i)=>nota(f,i*.14,.35,"triangle",.26)) }
+ if(nome==="derrota"){ [392,330,262,196].forEach((f,i)=>nota(f,i*.18,.35,"sine",.2)) }
+ if(nome==="clique"){nota(700,0,.08,"triangle",.15)}}
+function musicaPasso(){if(!somLigado||pausado||$("jogo").classList.contains("hidden"))return;
+ const baixo=[131,131,165,196][Math.floor(passo/4)%4],mel=[523,659,784,659,587,784,880,784][passo%8];
+ nota(baixo,0,.22,"triangle",.16); if(passo%2===0)nota(mel,0,.18,"sine",.075); if(passo%4===2)nota(1200,0,.05,"square",.035); passo++}
+function ligarMusica(){audio();clearInterval(musicaTimer);musicaTimer=setInterval(musicaPasso,240)}
+function pararMusica(){clearInterval(musicaTimer);musicaTimer=null}
+function atualizarBtnSom(){$("btnSom").textContent=somLigado?"🔊 Som ligado":"🔇 Som desligado"}
+$("btnSom").onclick=e=>{e.stopPropagation();somLigado=!somLigado;atualizarBtnSom();if(somLigado){audio();efeito("presente");if(!$("jogo").classList.contains("hidden")&&!pausado)ligarMusica()}else pararMusica()};
+document.addEventListener("pointerdown",()=>{if(somLigado){audio();if(!$("jogo").classList.contains("hidden")&&!pausado&&!musicaTimer)ligarMusica()}},{once:false});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pararMusica();if(AC)AC.suspend()}else if(somLigado&&!$("jogo").classList.contains("hidden")&&!pausado){audio();ligarMusica()}});
+addEventListener("pagehide",()=>{pararMusica();if(AC)AC.suspend()});
+
 function fmt(n){return n.toLocaleString("pt-BR")}
 function fala(quem,txt){$("falaQuem").textContent=quem;$("falaTxt").textContent=txt}
-function pose(i,volta=2600){$("kell").src=`assets/kell-${i}.webp?v=1`;clearTimeout(poseT);poseT=setTimeout(()=>$("kell").src="assets/kell-0.webp?v=1",volta)}
+function pose(i,volta=2600){$("kell").src=`assets/kell-${i}.webp?v=2`;clearTimeout(poseT);poseT=setTimeout(()=>$("kell").src="assets/kell-0.webp?v=2",volta)}
 function chat(nome,txt){const d=document.createElement("div");d.innerHTML=`<b>${nome}:</b> ${txt}`;$("chat").appendChild(d);while($("chat").children.length>4)$("chat").firstChild.remove()}
 function interagir(){const[nome,txt]=AMIGOS[amigoI++%AMIGOS.length];fala(nome.toUpperCase()+" DIZ",txt);chat(nome,txt);
  setTimeout(()=>{fala("KELL .A DIZ",RESPOSTAS[Math.floor(Math.random()*RESPOSTAS.length)]);pose(2)},1900)}
@@ -111,27 +155,36 @@ function atualizar(){const meta=FASES[fase-1][1];
  $("ptsK").textContent=fmt(pts);$("ptsD").textContent=fmt(ptsDuda);$("segPill").textContent="👥 "+fmt(seg);
  $("tempoPill").textContent="⏱ "+tempo;$("fasePill").textContent="Fase "+fase;
  const total=Math.max(1,pts+ptsDuda);$("barraK").style.width=(pts/total*100)+"%";
- $("metaInfo").textContent=`${FASES[fase-1][0]} • Meta: ${fmt(meta)} pontos • Faltam ${fmt(Math.max(0,meta-pts))}`}
-function ganhar(n){pts+=n;seg+=Math.round(n/3);atualizar()}
+ $("metaInfo").textContent=`${FASES[fase-1][0]} • Meta: ${fmt(meta)} • Combo x${combo}${Date.now()<eventoAte?" • ⭐ PRESENTE x2!":""}`;
+ $("rodadaInfo").textContent=`⚡ Rodada ${rodada} de 3 • ${pts>=ptsDuda?"Kell .A na frente! 🌸":"Duda na frente! Corre, Grupo VIP!"}`}
+function ganhar(n){const mult=combo*(Date.now()<eventoAte?2:1);pts+=n*mult;seg+=Math.round(n/3);atualizar()}
 function voa(emoji,pontos){const s=document.createElement("span");s.className="voa";s.textContent=emoji;
  s.style.left=(8+Math.random()*78)+"%";s.style.bottom=(18+Math.random()*22)+"%";
- s.onclick=()=>{ganhar(pontos);s.remove();pose(1,1400)};
+ s.onclick=()=>{efeito("pegar");ganhar(pontos);s.remove();pose(1,1400)};
  $("palco").appendChild(s);setTimeout(()=>s.remove(),2400)}
-function iniciar(f){fase=f;pts=0;ptsDuda=0;tempo=60;seg=1000+fase*250;
+function iniciar(f){fase=f;pts=0;ptsDuda=0;tempo=60;rodada=1;combo=1;pausado=false;eventoAte=0;$("btnPausa").textContent="⏸ Pausar";seg=1000+fase*250;audio();ligarMusica();efeito("rodada");
  $("menu").classList.add("hidden");$("fasesTela").classList.add("hidden");$("fim").classList.add("hidden");$("jogo").classList.remove("hidden");
  $("chat").innerHTML="";fala("KELL .A DIZ",`Oi, amores! Fase ${fase}: ${FASES[fase-1][0]}! 🌸`);pose(0);atualizar();
  clearInterval(timer);clearInterval(spawn);clearInterval(chatT);
- timer=setInterval(()=>{tempo--;ptsDuda+=8+fase*4+Math.floor(Math.random()*14);atualizar();if(tempo<=0)fimFase()},1000);
- spawn=setInterval(()=>voa(["🎁","❤️","🌸","⭐","👑"][Math.floor(Math.random()*5)],30),1500);
- chatT=setInterval(interagir,5200);setTimeout(interagir,1600)}
-function fimFase(){clearInterval(timer);clearInterval(spawn);clearInterval(chatT);
+ timer=setInterval(()=>{if(pausado)return;tempo--;
+   const novaRodada=tempo>40?1:tempo>20?2:3;
+   if(novaRodada!==rodada){rodada=novaRodada;efeito("rodada");fala("BATALHA PK",`Rodada ${rodada}! ${rodada===3?"Última rodada, tudo ou nada! ⚡":"A Duda acelerou! ⚡"}`);eventoAte=Date.now()+8000}
+   // Duda pontua de verdade, mais forte a cada rodada; presentes dela voam pro lado dela
+   const ganhoDuda=Math.round((6+fase*3+rodada*7)*(0.6+Math.random()));
+   ptsDuda+=ganhoDuda;
+   if(tempo%3===0){const s=document.createElement("span");s.className="voa";s.textContent=["🎁","💜","⭐"][Math.floor(Math.random()*3)];s.style.right=(6+Math.random()*24)+"%";s.style.bottom="30%";$("palco").appendChild(s);setTimeout(()=>s.remove(),2400);efeito("duda");$("ladoDuda").classList.remove("ataqueD");void $("ladoDuda").offsetWidth;$("ladoDuda").classList.add("ataqueD");if(tempo%9===0)fala("DUDA OLIVEIRA DIZ","Meu grupo tá forte hoje! 💜")}
+   atualizar();if(tempo<=0)fimFase()},1000);
+ spawn=setInterval(()=>{if(!pausado)voa(["🎁","❤️","🌸","⭐","👑"][Math.floor(Math.random()*5)],30)},1300);
+ chatT=setInterval(()=>{if(!pausado)interagir()},5200);setTimeout(interagir,1600)}
+function fimFase(){clearInterval(timer);clearInterval(spawn);clearInterval(chatT);pararMusica();
  const meta=FASES[fase-1][1],venceu=pts>=meta&&pts>=ptsDuda;
  if(venceu&&fase>=prog){prog=Math.min(10,fase+1);localStorage.setItem("kellStreamerProg",prog)}
+ efeito(venceu?"vitoria":"derrota");
  $("jogo").classList.add("hidden");$("fim").classList.remove("hidden");
  $("fimTitulo").textContent=venceu?(fase===10?"👑 KELL .A CAMPEÃ!":"🏆 Vitória na PK!"):"💪 Quase lá!";
  $("fimTxt").textContent=`Fase ${fase} — ${FASES[fase-1][0]}: Kell .A fez ${fmt(pts)} pontos, Duda fez ${fmt(ptsDuda)} e a live chegou a ${fmt(seg)} seguidores! ${venceu?"Grupo VIP orgulhoso de você! 🌸":"Manda mais presentes e tenta de novo!"}`;
  $("btnProxima").textContent=venceu&&fase<10?"▶ Próxima fase":"↻ Jogar de novo"}
-document.querySelectorAll(".acao").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+document.querySelectorAll(".acao").forEach(b=>b.onclick=()=>{if(pausado)return;const a=b.dataset.a;audio();efeito(a);combo=Math.min(5,combo+ (a==="presente"?1:0));$("ladoKell").classList.remove("ataque");void $("ladoKell").offsetWidth;$("ladoKell").classList.add("ataque");
  if(a==="coracao"){ganhar(15);voa("❤️",0);pose(2)}
  if(a==="presente"){ganhar(40);voa("🎁",0);fala("KELL .A DIZ","Presente! Obrigada, amor! 🎁");pose(1)}
  if(a==="flor"){ganhar(25);voa("🌸",0);fala("KELL .A DIZ","Flor pra mim? Amei! 🌸");pose(2)}
@@ -139,13 +192,14 @@ document.querySelectorAll(".acao").forEach(b=>b.onclick=()=>{const a=b.dataset.a
 function montarFases(){$("fasesGrid").innerHTML="";$("progInfo").textContent="Progresso salvo: fase "+prog+" liberada";
  FASES.forEach((f,i)=>{const b=document.createElement("button");b.className="faseBtn"+(i+1>prog?" lock":"");
   b.textContent=(i+1>prog?"🔒 ":"")+(i+1);b.onclick=()=>{if(i+1<=prog)iniciar(i+1)};$("fasesGrid").appendChild(b)})}
+$("btnPausa").onclick=()=>{pausado=!pausado;$("btnPausa").textContent=pausado?"▶ Continuar":"⏸ Pausar";if(pausado)pararMusica();else{audio();ligarMusica();efeito("clique")}};
 $("btnJogar").onclick=()=>iniciar(Math.min(prog,10));
 $("btnJogar").textContent="▶ ENTRAR NA LIVE — Fase "+Math.min(prog,10);
 $("btnFases").onclick=()=>{montarFases();$("menu").classList.add("hidden");$("fasesTela").classList.remove("hidden")};
 $("btnVoltar").onclick=()=>{$("fasesTela").classList.add("hidden");$("menu").classList.remove("hidden")};
-$("btnMenu").onclick=()=>{$("fim").classList.add("hidden");$("menu").classList.remove("hidden");$("btnJogar").textContent="▶ ENTRAR NA LIVE — Fase "+Math.min(prog,10)};
+$("btnMenu").onclick=()=>{pararMusica();efeito("clique");$("fim").classList.add("hidden");$("menu").classList.remove("hidden");$("btnJogar").textContent="▶ ENTRAR NA LIVE — Fase "+Math.min(prog,10)};
 $("btnProxima").onclick=()=>{const meta=FASES[fase-1][1];iniciar(pts>=meta&&fase<10?fase+1:fase)};
 let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").classList.remove("hidden")});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;$("btnInstalar").classList.add("hidden")}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=1").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=2").catch(()=>{});
 </script></body></html>
