@@ -1,97 +1,148 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Kell .A 🌸 Streamer — Batalhas Oficiais</title>
-<meta name="theme-color" content="#0a0820"><link rel="manifest" href="manifest.webmanifest?v=2">
+<title>Kell .A 🌸 Streamer — Presente Premium</title>
+<meta name="description" content="Jogo presente premium da Kell .A streamer: live, batalha PK, presentes, Grupo VIP e torneio.">
+<meta name="theme-color" content="#0a0820"><link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#0a0820;font-family:Arial,Helvetica,sans-serif;color:#fff;user-select:none}
-#app{position:fixed;inset:0;background:radial-gradient(600px 500px at 20% 0%,#ff2d9555,transparent),radial-gradient(600px 500px at 90% 20%,#00e5ff44,transparent),linear-gradient(180deg,#171038,#0a0820 70%)}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#0a0820;font-family:Arial,Helvetica,sans-serif;color:#fff;user-select:none;touch-action:manipulation}
+#app{position:fixed;inset:0;background:radial-gradient(620px 520px at 15% 0%,#ff2d9566,transparent),radial-gradient(620px 520px at 92% 18%,#00e5ff4d,transparent),linear-gradient(180deg,#1b0f45,#0a0820 72%);transition:background .4s}
+body[data-tema="ouro"] #app{background:radial-gradient(620px 520px at 15% 0%,#ffd54d66,transparent),radial-gradient(620px 520px at 92% 18%,#ff2d954d,transparent),linear-gradient(180deg,#2b1a05,#120b20 72%)}
+body[data-tema="galaxia"] #app{background:radial-gradient(500px 420px at 80% 0%,#7c4dff77,transparent),radial-gradient(620px 520px at 10% 30%,#00e5ff44,transparent),linear-gradient(180deg,#12063a,#050314 75%)}
+body[data-tema="rosa"] #app{background:radial-gradient(620px 520px at 50% 0%,#ff5db177,transparent),linear-gradient(180deg,#3d0a2e,#160820 75%)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 52px) 12px calc(env(safe-area-inset-bottom) + 10px);overflow:hidden}
 .hidden{display:none!important}
-h1{margin:2px 0;font-size:34px;text-align:center;text-shadow:0 0 18px #ff2d95}
+h1{margin:2px 0;font-size:33px;text-align:center;text-shadow:0 0 18px #ff2d95;line-height:1.05}
 .neon{color:#00e5ff}.pink{color:#ff5db1}.gold{color:#ffd54d}
-.sub{text-align:center;font-weight:800;letter-spacing:1px}
-#menuKell{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
-#menuKell img{height:100%;max-height:52vh;object-fit:contain;filter:drop-shadow(0 14px 24px #000c);animation:bob 1.6s ease-in-out infinite}
+.sub{text-align:center;font-weight:800;letter-spacing:.6px}
+.big{background:linear-gradient(90deg,#ff2d95,#ff7ac2);border:3px solid #00e5ff;color:#fff;border-radius:999px;padding:14px 18px;font-size:20px;font-weight:900;margin:5px 0;box-shadow:0 0 22px #ff2d9588;width:100%}
+.big.alt{background:#171038dd;color:#00e5ff}.big.ouro{background:linear-gradient(90deg,#b8860b,#ffd54d);color:#241600;border-color:#fff}
+.big:active,.acao:active,.faseBtn:active,.lojaBtn:active{transform:scale(.96)}
+#btnSom{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;z-index:60;background:#ffd54d;color:#171038;border:3px solid #fff;border-radius:999px;padding:9px 13px;font-weight:900;font-size:15px;box-shadow:0 6px 18px #000a}
+#presente{align-items:center;justify-content:center;text-align:center}
+#caixa{font-size:128px;line-height:1;animation:caixa 1.1s ease-in-out infinite;filter:drop-shadow(0 18px 28px #000)}
+@keyframes caixa{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+#presenteKell{height:34vh;object-fit:contain;filter:drop-shadow(0 14px 24px #000c);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.big{background:linear-gradient(90deg,#ff2d95,#ff7ac2);border:3px solid #00e5ff;color:#fff;border-radius:999px;padding:16px 22px;font-size:21px;font-weight:900;margin:6px 0;box-shadow:0 0 22px #ff2d9588;width:100%}
-.big.alt{background:#171038;color:#00e5ff}
-#topo{display:flex;gap:6px;align-items:center}
-.pill{background:#0009;border:2px solid #ff2d95;border-radius:999px;padding:6px 10px;font-weight:900;font-size:14px;white-space:nowrap}
+.cartao{background:#ffffff14;border:2px solid #ffd54d88;border-radius:20px;padding:10px 12px;backdrop-filter:blur(4px)}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.stat{background:#0009;border:2px solid #ff2d95;border-radius:14px;padding:7px 2px;text-align:center;font-weight:900;font-size:14px}
+.stat span{display:block;font-size:19px}
+#menuKell{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;position:relative}
+#menuKell img{height:100%;max-height:38vh;object-fit:contain;filter:drop-shadow(0 14px 24px #000c);animation:bob 1.6s ease-in-out infinite}
+.menuBtns{display:grid;grid-template-columns:1fr 1fr;gap:7px}.menuBtns .big{font-size:17px;padding:12px 6px;margin:0}
+#btnJogar{grid-column:1/-1;font-size:21px}
+#topo{display:flex;gap:5px;align-items:center}
+.pill{background:#0009;border:2px solid #ff2d95;border-radius:999px;padding:5px 8px;font-weight:900;font-size:13px;white-space:nowrap}
 .pill.cy{border-color:#00e5ff}.pill.gd{border-color:#ffd54d;color:#ffd54d}
-#live{background:#e60023;border-radius:8px;padding:5px 9px;font-weight:900;animation:pulse 1s infinite}
+#live{background:#e60023;border-radius:8px;padding:5px 8px;font-weight:900;animation:pulse 1s infinite;font-size:14px}
 @keyframes pulse{50%{opacity:.55}}
-#pk{margin-top:8px;background:#000a;border:2px solid #ffd54d;border-radius:16px;padding:8px 10px}
-#pkNomes{display:flex;justify-content:space-between;font-weight:900;font-size:15px}
-#barra{height:22px;border-radius:999px;overflow:hidden;display:flex;background:#3a0a2e;margin-top:5px;border:2px solid #fff3}
-#barraK{background:linear-gradient(90deg,#00e5ff,#ff2d95);width:50%;transition:width .4s}
+#btnPausa{background:#0009;color:#fff;border:2px solid #00e5ff;border-radius:999px;padding:5px 9px;font-weight:900}
+#pk{margin-top:7px;background:#000a;border:2px solid #ffd54d;border-radius:16px;padding:7px 10px}
+#pkNomes{display:flex;justify-content:space-between;font-weight:900;font-size:14px;gap:4px}
+#barra{height:21px;border-radius:999px;overflow:hidden;display:flex;background:#3a0a2e;margin-top:5px;border:2px solid #fff3}
+#barraK{background:linear-gradient(90deg,#00e5ff,#ff2d95);width:50%;transition:width .35s}
 #barraD{flex:1;background:linear-gradient(90deg,#7b1fa2,#311b92)}
+#rodadaInfo{text-align:center;font-weight:900;color:#ffd54d;margin-top:4px;font-size:15px}
 #palco{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:center}
-#kell{height:96%;max-height:54vh;object-fit:contain;filter:drop-shadow(0 14px 22px #000c);animation:bob 1.4s ease-in-out infinite;z-index:2}
-#nomeKell{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:#000c;border:2px solid #ff2d95;padding:5px 16px;border-radius:999px;font-weight:900;font-size:19px;z-index:3;white-space:nowrap}
-#fala{position:absolute;top:6px;left:6px;right:6px;background:#fff;color:#171038;border:4px solid #ff2d95;border-radius:20px;padding:10px 14px;font-size:19px;font-weight:900;text-align:center;z-index:6;box-shadow:0 10px 26px #000a}
-#fala small{display:block;color:#d81b7a;font-size:13px;letter-spacing:1px}
-#chat{height:96px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:15px;font-weight:700;text-shadow:0 2px 6px #000}
-#chat div{background:#0007;border-radius:12px;padding:4px 10px;width:fit-content;max-width:92%}
-#chat b{color:#00e5ff}
-#acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.acao{background:#171038ee;border:3px solid #ff2d95;color:#fff;border-radius:18px;padding:11px 2px;font-size:15px;font-weight:900}
-.acao:active{transform:scale(.94)}.acao span{display:block;font-size:27px}
-.acao.cy{border-color:#00e5ff}.acao.gd{border-color:#ffd54d}
-.voa{position:absolute;font-size:38px;z-index:5;animation:sobe 2.4s ease-out forwards;pointer-events:auto;cursor:pointer}
-@keyframes sobe{to{transform:translateY(-46vh) scale(1.5) rotate(14deg);opacity:0}}
-#fimCard{margin:auto;background:#fff8e1;color:#171038;border:4px solid #ffd54d;border-radius:28px;padding:20px;text-align:center;width:100%;max-width:520px}
-#fimCard img{height:230px;object-fit:contain}
-#fasesGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;overflow:auto;padding:6px}
-.faseBtn{background:#171038;border:3px solid #00e5ff;color:#fff;border-radius:16px;padding:14px 0;font-size:19px;font-weight:900}
-.faseBtn.lock{opacity:.35;border-color:#666}
-
-#btnSom{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;z-index:50;background:#ffd54d;color:#171038;border:3px solid #fff;border-radius:999px;padding:9px 13px;font-weight:900;font-size:15px;box-shadow:0 6px 18px #000a}
-#btnPausa{background:#0009;color:#fff;border:2px solid #00e5ff;border-radius:999px;padding:6px 10px;font-weight:900}
-#duelo{display:flex;align-items:flex-end;justify-content:space-between;width:100%;height:100%;padding:58px 2px 34px;gap:4px}
+#fala{position:absolute;top:5px;left:4px;right:4px;background:#fff;color:#171038;border:4px solid #ff2d95;border-radius:20px;padding:8px 12px;font-size:18px;font-weight:900;text-align:center;z-index:6;box-shadow:0 10px 26px #000a}
+#fala small{display:block;color:#d81b7a;font-size:12px;letter-spacing:1px}
+#duelo{display:flex;align-items:flex-end;justify-content:space-between;width:100%;height:100%;padding:62px 2px 30px;gap:4px}
 .lado{width:49%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
-.lado img{height:88%;max-width:100%;object-fit:contain}
-#dudaAvatar{height:72%;aspect-ratio:.72;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#3b1163,#17082e);border:4px solid #b388ff;border-radius:46% 46% 22px 22px;box-shadow:0 0 24px #7b1fa2;animation:bob 1.15s ease-in-out infinite}
-#dudaAvatar .rosto{font-size:92px;line-height:1}#dudaAvatar .cabelo{font-size:30px}
-.nomeLado{background:#000c;border:2px solid #ff2d95;padding:5px 12px;border-radius:999px;font-weight:900;font-size:17px;white-space:nowrap;margin-top:-8px;z-index:3}
-.nomeLado.duda{border-color:#b388ff}
-#vsMeio{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:#ffd54d;text-shadow:0 0 16px #ff2d95;z-index:4}
-#rodadaInfo{text-align:center;font-weight:900;color:#ffd54d;margin-top:5px;font-size:16px}
+.lado img{height:90%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px #000c);animation:bob 1.4s ease-in-out infinite}
+#oppAvatar{height:74%;aspect-ratio:.72;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#3b1163,#17082e);border:4px solid #b388ff;border-radius:46% 46% 22px 22px;box-shadow:0 0 24px #7b1fa2;animation:bob 1.15s ease-in-out infinite}
+#oppAvatar .rosto{font-size:88px;line-height:1}#oppAvatar .cabelo{font-size:28px}
+.nomeLado{background:#000c;border:2px solid #ff2d95;padding:5px 11px;border-radius:999px;font-weight:900;font-size:16px;white-space:nowrap;margin-top:-8px;z-index:3}
+.nomeLado.opp{border-color:#b388ff}
+#vsMeio{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:32px;font-weight:900;color:#ffd54d;text-shadow:0 0 16px #ff2d95;z-index:4}
+#chat{height:82px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:14px;font-weight:700;text-shadow:0 2px 6px #000}
+#chat div{background:#0007;border-radius:12px;padding:3px 9px;width:fit-content;max-width:94%}
+#chat b{color:#00e5ff}
+#acoes,#especiais{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:7px}
+.acao{background:#171038ee;border:3px solid #ff2d95;color:#fff;border-radius:17px;padding:8px 2px;font-size:14px;font-weight:900}
+.acao span{display:block;font-size:25px}.acao.cy{border-color:#00e5ff}.acao.gd{border-color:#ffd54d}
+.acao small{display:block;color:#ffd54d;font-size:12px}
+.voa{position:absolute;font-size:38px;z-index:5;animation:sobe 2.4s ease-out forwards;cursor:pointer}
+@keyframes sobe{to{transform:translateY(-44vh) scale(1.5) rotate(14deg);opacity:0}}
+.confete{position:absolute;top:-40px;font-size:30px;z-index:20;animation:cai 2.6s ease-in forwards;pointer-events:none}
+@keyframes cai{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
 .ataque{animation:ataque .45s ease}@keyframes ataque{50%{transform:translateX(18px) scale(1.06)}}
 .ataqueD{animation:ataqueD .45s ease}@keyframes ataqueD{50%{transform:translateX(-18px) scale(1.06)}}
-#jogo,#menu,#fasesTela{padding-top:calc(env(safe-area-inset-top) + 52px)}
+#fimCard{margin:auto;background:#fff8e1;color:#171038;border:4px solid #ffd54d;border-radius:28px;padding:16px;text-align:center;width:100%;max-width:540px;max-height:100%;overflow:auto}
+#fimCard img{height:205px;object-fit:contain}
+#fasesGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;overflow:auto;padding:6px}
+.faseBtn{background:#171038;border:3px solid #00e5ff;color:#fff;border-radius:16px;padding:13px 0;font-size:18px;font-weight:900}
+.faseBtn.lock{opacity:.35;border-color:#666}.faseBtn.feita{border-color:#ffd54d;color:#ffd54d}
+.lista{overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.item{background:#0009;border:2px solid #ff2d9588;border-radius:17px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.item .ico{font-size:34px}.item .txt{flex:1}.item b{font-size:17px}.item p{margin:2px 0;color:#e8e4ff;font-size:14px}
+.lojaBtn{background:#ffd54d;color:#241600;border:2px solid #fff;border-radius:999px;padding:9px 12px;font-weight:900;white-space:nowrap}
+.lojaBtn:disabled{opacity:.45}
+.ok{color:#69f0ae;font-weight:900}.pend{color:#ffd54d;font-weight:900}
+@media(max-height:700px){#chat{height:62px}#menuKell img{max-height:30vh}h1{font-size:29px}.acao span{font-size:21px}}
 </style></head><body><button id="btnSom">🔊 Som ligado</button><div id="app">
 
-<div class="screen" id="menu">
-  <div class="sub pink">🎵 BATALHAS OFICIAIS • LIVE</div>
+<div class="screen" id="presente">
+  <div class="sub pink">🎁 PRESENTE PREMIUM • ÚLTIMA GERAÇÃO</div>
+  <h1>Um presente para você,<br><span class="neon">Kell .A 🌸</span></h1>
+  <img id="presenteKell" src="assets/kell-3.webp?v=3" alt="Kell .A streamer">
+  <div id="caixa">🎁</div>
+  <div class="cartao sub">Feito com carinho para a streamer mais top da live.<br>Você ganhou <span class="gold">120 diamantes 💎</span> para começar!</div>
+  <button class="big ouro" id="btnAbrir">🎁 Abrir meu presente</button>
+</div>
+
+<div class="screen hidden" id="menu">
+  <div class="sub pink">🎵 BATALHAS OFICIAIS • LIVE • TORNEIO PK</div>
   <h1>Kell .A 🌸 <span class="neon">Streamer</span></h1>
-  <div class="sub">PK OFICIAL • Grupo VIP Presenteados Oficiais 👑</div>
-  <div id="menuKell"><img src="assets/kell-3.webp?v=2" alt="Kell .A"></div>
-  <button class="big" id="btnJogar">▶ ENTRAR NA LIVE — Fase 1</button>
-  <button class="big alt" id="btnFases">🏆 Fases 1–10</button>
-  <button class="big alt hidden" id="btnInstalar">📲 Instalar jogo</button>
-  <div class="sub" id="menuInfo">Toque nos presentes 🎁, mande corações ❤️ e vença a batalha PK!</div>
+  <div id="stats">
+    <div class="stat"><span id="stNivel">1</span>Nível 👑</div>
+    <div class="stat"><span id="stDiam">120</span>Diamantes 💎</div>
+    <div class="stat"><span id="stVit">0</span>Vitórias 🏆</div>
+    <div class="stat"><span id="stSeg">1.000</span>Seguidores 👥</div>
+  </div>
+  <div id="menuKell"><img src="assets/kell-3.webp?v=3" alt="Kell .A"></div>
+  <div class="menuBtns">
+    <button class="big" id="btnJogar">▶ ENTRAR NA LIVE</button>
+    <button class="big alt" id="btnFases">🏆 Torneio 1–20</button>
+    <button class="big alt" id="btnLoja">🛍️ Loja VIP</button>
+    <button class="big alt" id="btnConq">⭐ Conquistas</button>
+    <button class="big alt hidden" id="btnInstalar">📲 Instalar jogo</button>
+  </div>
+  <div class="sub" id="menuInfo" style="font-size:14px;margin-top:5px">Grupo VIP Presenteados Oficiais 👑 • Últimos 10s valem x3!</div>
 </div>
 
 <div class="screen hidden" id="fasesTela">
-  <h1>🏆 Fases da Live</h1><div class="sub" id="progInfo"></div>
+  <h1>🏆 Torneio PK</h1><div class="sub" id="progInfo"></div>
   <div id="fasesGrid"></div>
-  <button class="big alt" id="btnVoltar">⬅ Voltar</button>
+  <button class="big alt" data-voltar>⬅ Voltar</button>
+</div>
+
+<div class="screen hidden" id="lojaTela">
+  <h1>🛍️ Loja VIP</h1><div class="sub">Você tem <span class="gold" id="lojaDiam">120 💎</span> • diamante se ganha jogando, sem pagar nada</div>
+  <div class="lista" id="lojaLista"></div>
+  <button class="big alt" data-voltar>⬅ Voltar</button>
+</div>
+
+<div class="screen hidden" id="conqTela">
+  <h1>⭐ Conquistas</h1><div class="sub" id="conqInfo"></div>
+  <div class="lista" id="conqLista"></div>
+  <button class="big alt" data-voltar>⬅ Voltar</button>
 </div>
 
 <div class="screen hidden" id="jogo">
-  <div id="topo"><span id="live">🔴 LIVE</span><span class="pill cy" id="fasePill">Fase 1</span><span class="pill" id="segPill">👥 1.000</span><span class="pill gd" id="tempoPill">⏱ 60</span><button id="btnPausa">⏸ Pausar</button></div>
+  <div id="topo"><span id="live">🔴 LIVE</span><span class="pill cy" id="fasePill">Fase 1</span><span class="pill" id="segPill">👥 1.000</span><span class="pill gd" id="tempoPill">⏱ 60</span><button id="btnPausa">⏸</button></div>
   <div id="pk">
-    <div id="pkNomes"><span>🌸 Kell .A <span id="ptsK">0</span></span><span class="gold">VS ⚡</span><span><span id="ptsD">0</span> Duda Oliveira ✨</span></div>
+    <div id="pkNomes"><span>🌸 Kell .A <span id="ptsK">0</span></span><span class="gold">VS ⚡</span><span><span id="ptsD">0</span> <span id="oppNomeTopo">Duda Oliveira ✨</span></span></div>
     <div id="barra"><div id="barraK"></div><div id="barraD"></div></div>
-    <div id="rodadaInfo">Rodada 1 de 3 • Batalha PK valendo!</div><div class="sub" id="metaInfo" style="font-size:13px;margin-top:4px"></div>
+    <div id="rodadaInfo">Rodada 1 de 3 • Batalha PK valendo!</div>
+    <div class="sub" id="metaInfo" style="font-size:13px;margin-top:3px"></div>
   </div>
   <div id="palco">
     <div id="fala"><small id="falaQuem">KELL .A DIZ</small><span id="falaTxt">Oi, amores! Começou a live! 🌸</span></div>
     <div id="duelo">
-      <div class="lado" id="ladoKell"><img id="kell" src="assets/kell-0.webp?v=2" alt="Kell .A"><div class="nomeLado">Kell .A 🌸</div></div>
+      <div class="lado" id="ladoKell"><img id="kell" src="assets/kell-0.webp?v=3" alt="Kell .A"><div class="nomeLado">Kell .A 🌸</div></div>
       <div id="vsMeio">VS⚡</div>
-      <div class="lado" id="ladoDuda"><div id="dudaAvatar"><div class="cabelo">✨👑✨</div><div class="rosto">👩🏽</div><div style="font-size:42px">💜🎤</div></div><div class="nomeLado duda">Duda Oliveira ✨</div></div>
+      <div class="lado" id="ladoOpp"><div id="oppAvatar"><div class="cabelo" id="oppCabelo">✨👑✨</div><div class="rosto" id="oppRosto">👩🏽</div><div style="font-size:40px" id="oppMicro">💜🎤</div></div><div class="nomeLado opp" id="oppNome">Duda Oliveira ✨</div></div>
     </div>
   </div>
   <div id="chat"></div>
@@ -101,105 +152,150 @@ h1{margin:2px 0;font-size:34px;text-align:center;text-shadow:0 0 18px #ff2d95}
     <button class="acao gd" data-a="flor"><span>🌸</span>Flor</button>
     <button class="acao" data-a="danca"><span>💃</span>Dançar</button>
   </div>
+  <div id="especiais">
+    <button class="acao cy" data-esp="foguete"><span>🚀</span>Foguete<small id="qFoguete">x1</small></button>
+    <button class="acao gd" data-esp="leao"><span>🦁</span>Leão<small id="qLeao">x1</small></button>
+    <button class="acao" data-esp="escudo"><span>🛡️</span>Escudo<small id="qEscudo">x1</small></button>
+    <button class="acao cy" data-esp="estrela"><span>⭐</span>Vale x3<small id="qEstrela">x1</small></button>
+  </div>
 </div>
 
 <div class="screen hidden" id="fim"><div id="fimCard">
-  <img src="assets/kell-1.webp?v=2" alt="Kell .A comemorando">
+  <img src="assets/kell-1.webp?v=3" alt="Kell .A comemorando">
   <h1 id="fimTitulo" style="color:#d81b7a;text-shadow:none">🏆 Vitória na PK!</h1>
   <p class="sub" id="fimTxt" style="color:#171038"></p>
+  <p class="sub" id="rankingTxt" style="color:#5b21b6;font-size:14px"></p>
   <button class="big" id="btnProxima">▶ Próxima fase</button>
+  <button class="big alt" id="btnCompartilhar">💌 Compartilhar vitória</button>
   <button class="big alt" id="btnMenu">🏠 Menu</button>
 </div></div>
 
 </div><script>
-const $=id=>document.getElementById(id);
-const FASES=[["Primeira Live",300],["Batalha PK Oficial",450],["Grupo VIP",650],["Presenteados Oficiais",900],["Live da Noite",1200],["PK Relâmpago",1600],["Rainha dos Presentes",2100],["Live de Ouro",2800],["Batalha Final VIP",3700],["Kell .A Campeã 👑",5000]];
-let fase=1,pts=0,ptsDuda=0,seg=1000,tempo=60,timer=null,spawn=null,chatT=null,poseT=null;
-let prog=+localStorage.getItem("kellStreamerProg")||1;
-const AMIGOS=[["Rafa","Oi, Kell! Cheguei na live! 😍"],["Bia","Você tá linda hoje, Kell! 🌸"],["Mel","Mandei presente pra você! 🎁"],["Téo","Bora vencer essa PK! ⚡"],["Luna","Grupo VIP presente! 👑"],["Gael","Coração pra Kell! ❤️"],["Nina","Sua live é a melhor! ✨"],["Pedro","Segue a Kell, gente! 👥"]];
-const RESPOSTAS=["Obrigada, amor! 🌸","Vocês são tudo pra mim! ❤️","Bora, Grupo VIP! 👑","Manda coração, gente! 💖","Amo vocês! 😘"];
-let amigoI=0,rodada=1,combo=1,pausado=false,eventoAte=0;
-// ===== SOM DE VERDADE (WebAudio, destrava no 1º toque) =====
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("pt-BR");
+const OPPS=[["Duda Oliveira ✨","👩🏽","✨👑✨","💜🎤"],["Luna Neon 🌙","👩🏻","🌙⭐🌙","💙🎤"],["Mel VIP 🍯","👱‍♀️","🍯👑🍯","💛🎤"],["Nina Star ⭐","👩🏾","⭐💫⭐","🧡🎤"],["Bia Gold 🏅","👩🏼","🏅✨🏅","💖🎤"]];
+const NOMES=["Primeira Live","Batalha PK Oficial","Grupo VIP","Presenteados Oficiais","Live da Noite","PK Relâmpago","Rainha dos Presentes","Live de Ouro","Semifinal VIP","Duda Oliveira: Revanche","Live Diamante","PK das Estrelas","Noite Neon","Batalha do Leão","Live Galáxia","Quartas de Final","Semifinal Premium","Final do Torneio","PK Lendária","Kell .A Campeã 👑"];
+const FASES=NOMES.map((nome,i)=>({nome,meta:300+i*260+Math.floor(i*i*22),opp:i===19?0:i%5}));
+let S;try{S=JSON.parse(localStorage.getItem("kellPresenteV3"))}catch(e){}
+if(!S)S={prog:Math.min(20,+localStorage.getItem("kellStreamerProg")||1),diamantes:120,vitorias:0,seguidores:1000,tema:"padrao",estoque:{foguete:1,leao:1,escudo:1,estrela:1},conquistas:[],coracoes:0,pegos:0,abriu:false};
+function salvar(){try{localStorage.setItem("kellPresenteV3",JSON.stringify(S))}catch(e){}}
+let fase=1,pts=0,ptsOpp=0,seg=S.seguidores,tempo=60,rodada=1,combo=1,pausado=false,eventoAte=0,escudoAte=0,estrelaAte=0,viradaAvisada=false;
+let timer=null,spawn=null,chatT=null,poseT=null,amigoI=0,likes=0;
+const AMIGOS=[["Rafa","Oi, Kell! Cheguei na live! 😍"],["Bia","Você tá linda hoje, Kell! 🌸"],["Mel","Mandei presente pra você! 🎁"],["Téo","Bora vencer essa PK! ⚡"],["Luna","Grupo VIP presente! 👑"],["Gael","Coração pra Kell! ❤️"],["Nina","Sua live é a melhor! ✨"],["Pedro","Segue a Kell, gente! 👥"],["Vivi","Esse presente é pra você, Kell! 💎"],["Enzo","Virada da Kell, eu acredito! 🔥"]];
+const RESPOSTAS=["Obrigada, amor! 🌸","Vocês são tudo pra mim! ❤️","Bora, Grupo VIP! 👑","Manda coração, gente! 💖","Amo vocês! 😘","Esse presente eu amei! 🎁"];
+const CONQ=[["presente","🎁","Presente aberto","Abrir o presente premium"],["primeira","🏆","Primeira vitória","Vencer 1 batalha PK"],["coracoes","❤️","Chuva de corações","Mandar 100 corações"],["pegos","🎁","Caçadora de presentes","Pegar 30 presentes da tela"],["vip","👑","Grupo VIP forte","Chegar a 5.000 seguidores"],["torneio","⚡","Estrela do torneio","Liberar a fase 10"],["campea","🦁","Kell .A Campeã","Vencer a fase 20"],["rica","💎","Rainha dos diamantes","Juntar 500 diamantes"]];
+function desbloquear(id){if(!S.conquistas.includes(id)){S.conquistas.push(id);salvar();if(!$("jogo").classList.contains("hidden"))fala("CONQUISTA ⭐",CONQ.find(c=>c[0]===id)[2]+" desbloqueada!")}}
+function checarConq(){if(S.vitorias>=1)desbloquear("primeira");if(S.coracoes>=100)desbloquear("coracoes");if(S.pegos>=30)desbloquear("pegos");if(S.seguidores>=5000)desbloquear("vip");if(S.prog>=10)desbloquear("torneio");if(S.diamantes>=500)desbloquear("rica")}
+// ===== SOM =====
 let AC=null,master=null,somLigado=true,musicaTimer=null,passo=0;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination)}if(AC.state==="suspended")AC.resume();return AC}
 function nota(f,t0,dur,tipo="sine",vol=.18){if(!somLigado)return;const ac=audio(),o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+dur);o.connect(g);g.connect(master);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+dur+.02)}
 function efeito(nome){if(!somLigado)return;audio();
- if(nome==="coracao"){nota(880,0,.18,"sine",.22);nota(1318,.09,.25,"sine",.22)}
- if(nome==="presente"){ [523,659,784,1046].forEach((f,i)=>nota(f,i*.08,.22,"triangle",.24)) }
- if(nome==="flor"){ [784,988,1175].forEach((f,i)=>nota(f,i*.07,.3,"sine",.2)) }
- if(nome==="danca"){ [392,523,659,784,659,523].forEach((f,i)=>nota(f,i*.11,.2,"square",.10)) }
+ if(nome==="coracao"){nota(880,0,.18);nota(1318,.09,.25)}
+ if(nome==="presente"){[523,659,784,1046].forEach((f,i)=>nota(f,i*.08,.22,"triangle",.24))}
+ if(nome==="flor"){[784,988,1175].forEach((f,i)=>nota(f,i*.07,.3))}
+ if(nome==="danca"){[392,523,659,784,659,523].forEach((f,i)=>nota(f,i*.11,.2,"square",.1))}
  if(nome==="pegar"){nota(1046,0,.12,"triangle",.22);nota(1568,.07,.18,"triangle",.2)}
- if(nome==="duda"){nota(330,0,.2,"sawtooth",.10);nota(262,.12,.25,"sawtooth",.10)}
- if(nome==="rodada"){ [659,784,988].forEach((f,i)=>nota(f,i*.1,.25,"triangle",.22)) }
- if(nome==="vitoria"){ [523,659,784,1046,784,1046,1318].forEach((f,i)=>nota(f,i*.14,.35,"triangle",.26)) }
- if(nome==="derrota"){ [392,330,262,196].forEach((f,i)=>nota(f,i*.18,.35,"sine",.2)) }
- if(nome==="clique"){nota(700,0,.08,"triangle",.15)}}
+ if(nome==="moeda"){nota(1568,0,.1,"square",.12);nota(2093,.08,.22,"square",.12)}
+ if(nome==="foguete"){[262,392,523,784,1046,1568].forEach((f,i)=>nota(f,i*.09,.28,"sawtooth",.09))}
+ if(nome==="leao"){[196,196,262,330,392].forEach((f,i)=>nota(f,i*.13,.32,"sawtooth",.13))}
+ if(nome==="escudo"){[659,659,988].forEach((f,i)=>nota(f,i*.1,.3,"triangle",.2))}
+ if(nome==="opp"){nota(330,0,.2,"sawtooth",.09);nota(262,.12,.25,"sawtooth",.09)}
+ if(nome==="rodada"){[659,784,988].forEach((f,i)=>nota(f,i*.1,.25,"triangle",.22))}
+ if(nome==="vitoria"){[523,659,784,1046,784,1046,1318,1568].forEach((f,i)=>nota(f,i*.14,.36,"triangle",.26))}
+ if(nome==="derrota"){[392,330,262,196].forEach((f,i)=>nota(f,i*.18,.35))}
+ if(nome==="clique")nota(700,0,.08,"triangle",.15)}
 function musicaPasso(){if(!somLigado||pausado||$("jogo").classList.contains("hidden"))return;
  const baixo=[131,131,165,196][Math.floor(passo/4)%4],mel=[523,659,784,659,587,784,880,784][passo%8];
- nota(baixo,0,.22,"triangle",.16); if(passo%2===0)nota(mel,0,.18,"sine",.075); if(passo%4===2)nota(1200,0,.05,"square",.035); passo++}
-function ligarMusica(){audio();clearInterval(musicaTimer);musicaTimer=setInterval(musicaPasso,240)}
+ nota(baixo,0,.22,"triangle",.15);if(passo%2===0)nota(mel,0,.18,"sine",.07);if(passo%4===2)nota(1200,0,.05,"square",.03);passo++}
+function ligarMusica(){audio();clearInterval(musicaTimer);musicaTimer=setInterval(musicaPasso,235)}
 function pararMusica(){clearInterval(musicaTimer);musicaTimer=null}
-function atualizarBtnSom(){$("btnSom").textContent=somLigado?"🔊 Som ligado":"🔇 Som desligado"}
-$("btnSom").onclick=e=>{e.stopPropagation();somLigado=!somLigado;atualizarBtnSom();if(somLigado){audio();efeito("presente");if(!$("jogo").classList.contains("hidden")&&!pausado)ligarMusica()}else pararMusica()};
-document.addEventListener("pointerdown",()=>{if(somLigado){audio();if(!$("jogo").classList.contains("hidden")&&!pausado&&!musicaTimer)ligarMusica()}},{once:false});
+$("btnSom").onclick=e=>{e.stopPropagation();somLigado=!somLigado;$("btnSom").textContent=somLigado?"🔊 Som ligado":"🔇 Som desligado";if(somLigado){audio();efeito("presente");if(!$("jogo").classList.contains("hidden")&&!pausado)ligarMusica()}else pararMusica()};
+document.addEventListener("pointerdown",()=>{if(somLigado){audio();if(!$("jogo").classList.contains("hidden")&&!pausado&&!musicaTimer)ligarMusica()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){pararMusica();if(AC)AC.suspend()}else if(somLigado&&!$("jogo").classList.contains("hidden")&&!pausado){audio();ligarMusica()}});
 addEventListener("pagehide",()=>{pararMusica();if(AC)AC.suspend()});
-
-function fmt(n){return n.toLocaleString("pt-BR")}
+// ===== TELAS =====
+function mostrar(id){["presente","menu","fasesTela","lojaTela","conqTela","jogo","fim"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function confete(n=26){const em=["🎉","🌸","💎","❤️","⭐","👑"];for(let i=0;i<n;i++){const s=document.createElement("span");s.className="confete";s.textContent=em[i%em.length];s.style.left=Math.random()*94+"%";s.style.animationDelay=(Math.random()*.7)+"s";$("app").appendChild(s);setTimeout(()=>s.remove(),3600)}}
+function atualizarMenu(){document.body.dataset.tema=S.tema;$("stNivel").textContent=1+Math.floor(S.vitorias/2);$("stDiam").textContent=fmt(S.diamantes);$("stVit").textContent=S.vitorias;$("stSeg").textContent=fmt(S.seguidores);$("btnJogar").textContent="▶ ENTRAR NA LIVE — Fase "+Math.min(S.prog,20);checarConq()}
+$("btnAbrir").onclick=()=>{audio();efeito("vitoria");confete(34);S.abriu=true;desbloquear("presente");salvar();setTimeout(()=>{mostrar("menu");atualizarMenu()},650)};
+document.querySelectorAll("[data-voltar]").forEach(b=>b.onclick=()=>{efeito("clique");mostrar("menu");atualizarMenu()});
+$("btnMenu").onclick=()=>{pararMusica();efeito("clique");mostrar("menu");atualizarMenu()};
+// ===== FASES / LOJA / CONQUISTAS =====
+function montarFases(){$("fasesGrid").innerHTML="";$("progInfo").textContent="Progresso salvo: fase "+S.prog+" liberada de 20";
+ FASES.forEach((f,i)=>{const b=document.createElement("button");b.className="faseBtn"+(i+1>S.prog?" lock":i+1<S.prog?" feita":"");b.textContent=(i+1>S.prog?"🔒 ":i+1<S.prog?"✓ ":"")+(i+1);b.title=f.nome;b.onclick=()=>{if(i+1<=S.prog)iniciar(i+1)};$("fasesGrid").appendChild(b)})}
+$("btnFases").onclick=()=>{efeito("clique");montarFases();mostrar("fasesTela")};
+const LOJA=[["foguete","🚀","Foguete da Virada","+350 pontos na hora",30],["leao","🦁","Leão Premium","+1.000 pontos e a live explode",80],["escudo","🛡️","Escudo VIP","Adversária não pontua por 8s",40],["estrela","⭐","Vale x3","Pontos x3 por 10 segundos",50],["tema:ouro","👑","Fundo Ouro Premium","Tema dourado da campeã",100],["tema:galaxia","🌌","Fundo Galáxia","Tema neon do espaço",100],["tema:rosa","🌸","Fundo Rosa Kell","Tema rosa da Kell .A",60]];
+function montarLoja(){$("lojaDiam").textContent=fmt(S.diamantes)+" 💎";$("lojaLista").innerHTML="";
+ LOJA.forEach(([id,ico,nome,desc,preco])=>{const tema=id.startsWith("tema:");const tenho=tema&&S.tema===id.slice(5);
+  const d=document.createElement("div");d.className="item";d.innerHTML=`<div class="ico">${ico}</div><div class="txt"><b>${nome}</b><p>${desc}${tema?"":` • Você tem x${S.estoque[id]||0}`}</p></div>`;
+  const b=document.createElement("button");b.className="lojaBtn";b.textContent=tenho?"Usando ✓":preco+" 💎";b.disabled=tenho||S.diamantes<preco;
+  b.onclick=()=>{if(S.diamantes<preco)return;S.diamantes-=preco;if(tema)S.tema=id.slice(5);else S.estoque[id]=(S.estoque[id]||0)+1;salvar();efeito("moeda");confete(12);montarLoja();atualizarMenu();atualizarEstoque()};
+  d.appendChild(b);$("lojaLista").appendChild(d)})}
+$("btnLoja").onclick=()=>{efeito("clique");montarLoja();mostrar("lojaTela")};
+function montarConq(){checarConq();$("conqInfo").textContent=S.conquistas.length+" de "+CONQ.length+" conquistas desbloqueadas";$("conqLista").innerHTML="";
+ CONQ.forEach(([id,ico,nome,desc])=>{const ok=S.conquistas.includes(id);const d=document.createElement("div");d.className="item";d.innerHTML=`<div class="ico">${ok?ico:"🔒"}</div><div class="txt"><b>${nome}</b><p>${desc}</p></div><div class="${ok?"ok":"pend"}">${ok?"Feita ✓":"Falta"}</div>`;$("conqLista").appendChild(d)})}
+$("btnConq").onclick=()=>{efeito("clique");montarConq();mostrar("conqTela")};
+// ===== JOGO =====
 function fala(quem,txt){$("falaQuem").textContent=quem;$("falaTxt").textContent=txt}
-function pose(i,volta=2600){$("kell").src=`assets/kell-${i}.webp?v=2`;clearTimeout(poseT);poseT=setTimeout(()=>$("kell").src="assets/kell-0.webp?v=2",volta)}
+function pose(i,volta=2600){$("kell").src=`assets/kell-${i}.webp?v=3`;clearTimeout(poseT);poseT=setTimeout(()=>$("kell").src="assets/kell-0.webp?v=3",volta)}
 function chat(nome,txt){const d=document.createElement("div");d.innerHTML=`<b>${nome}:</b> ${txt}`;$("chat").appendChild(d);while($("chat").children.length>4)$("chat").firstChild.remove()}
-function interagir(){const[nome,txt]=AMIGOS[amigoI++%AMIGOS.length];fala(nome.toUpperCase()+" DIZ",txt);chat(nome,txt);
- setTimeout(()=>{fala("KELL .A DIZ",RESPOSTAS[Math.floor(Math.random()*RESPOSTAS.length)]);pose(2)},1900)}
-function atualizar(){const meta=FASES[fase-1][1];
- $("ptsK").textContent=fmt(pts);$("ptsD").textContent=fmt(ptsDuda);$("segPill").textContent="👥 "+fmt(seg);
- $("tempoPill").textContent="⏱ "+tempo;$("fasePill").textContent="Fase "+fase;
- const total=Math.max(1,pts+ptsDuda);$("barraK").style.width=(pts/total*100)+"%";
- $("metaInfo").textContent=`${FASES[fase-1][0]} • Meta: ${fmt(meta)} • Combo x${combo}${Date.now()<eventoAte?" • ⭐ PRESENTE x2!":""}`;
- $("rodadaInfo").textContent=`⚡ Rodada ${rodada} de 3 • ${pts>=ptsDuda?"Kell .A na frente! 🌸":"Duda na frente! Corre, Grupo VIP!"}`}
-function ganhar(n){const mult=combo*(Date.now()<eventoAte?2:1);pts+=n*mult;seg+=Math.round(n/3);atualizar()}
-function voa(emoji,pontos){const s=document.createElement("span");s.className="voa";s.textContent=emoji;
- s.style.left=(8+Math.random()*78)+"%";s.style.bottom=(18+Math.random()*22)+"%";
- s.onclick=()=>{efeito("pegar");ganhar(pontos);s.remove();pose(1,1400)};
+function interagir(){const[nome,txt]=AMIGOS[amigoI++%AMIGOS.length];fala(nome.toUpperCase()+" DIZ",txt);chat(nome,txt);setTimeout(()=>{if(!pausado){fala("KELL .A DIZ",RESPOSTAS[Math.floor(Math.random()*RESPOSTAS.length)]);pose(2)}},1900)}
+function atualizarEstoque(){$("qFoguete").textContent="x"+(S.estoque.foguete||0);$("qLeao").textContent="x"+(S.estoque.leao||0);$("qEscudo").textContent="x"+(S.estoque.escudo||0);$("qEstrela").textContent="x"+(S.estoque.estrela||0)}
+function atualizar(){const f=FASES[fase-1];$("ptsK").textContent=fmt(pts);$("ptsD").textContent=fmt(ptsOpp);$("segPill").textContent="👥 "+fmt(seg);$("tempoPill").textContent="⏱ "+tempo;$("fasePill").textContent="Fase "+fase;
+ $("barraK").style.width=(pts/Math.max(1,pts+ptsOpp)*100)+"%";
+ const bonus=tempo<=10?" • 🔥 VIRADA x3!":Date.now()<estrelaAte?" • ⭐ VALE x3!":Date.now()<eventoAte?" • 🎁 PRESENTE x2!":"";
+ $("metaInfo").textContent=`${f.nome} • Meta ${fmt(f.meta)} • Combo x${combo} • ❤️ ${fmt(likes)}${bonus}${Date.now()<escudoAte?" • 🛡️ ESCUDO":""}`;
+ $("rodadaInfo").textContent=`⚡ Rodada ${rodada} de 3 • ${pts>=ptsOpp?"Kell .A na frente! 🌸":OPPS[f.opp][0].split(" ")[0]+" na frente! Corre, Grupo VIP!"}`;atualizarEstoque()}
+function ganhar(n){let mult=combo;if(Date.now()<eventoAte)mult*=2;if(Date.now()<estrelaAte)mult*=3;if(tempo<=10)mult*=3;pts+=n*mult;seg+=Math.round(n/3);atualizar()}
+function voa(emoji,pontos,ladoOpp=false){const s=document.createElement("span");s.className="voa";s.textContent=emoji;
+ if(ladoOpp)s.style.right=(6+Math.random()*24)+"%";else s.style.left=(8+Math.random()*74)+"%";
+ s.style.bottom=(20+Math.random()*20)+"%";
+ if(!ladoOpp)s.onclick=()=>{efeito("pegar");S.pegos++;S.diamantes+=1;salvar();ganhar(pontos);s.remove();pose(1,1400)};
  $("palco").appendChild(s);setTimeout(()=>s.remove(),2400)}
-function iniciar(f){fase=f;pts=0;ptsDuda=0;tempo=60;rodada=1;combo=1;pausado=false;eventoAte=0;$("btnPausa").textContent="⏸ Pausar";seg=1000+fase*250;audio();ligarMusica();efeito("rodada");
- $("menu").classList.add("hidden");$("fasesTela").classList.add("hidden");$("fim").classList.add("hidden");$("jogo").classList.remove("hidden");
- $("chat").innerHTML="";fala("KELL .A DIZ",`Oi, amores! Fase ${fase}: ${FASES[fase-1][0]}! 🌸`);pose(0);atualizar();
+function iniciar(f){fase=f;pts=0;ptsOpp=0;tempo=60;rodada=1;combo=1;likes=0;pausado=false;eventoAte=0;escudoAte=0;estrelaAte=0;viradaAvisada=false;seg=S.seguidores+fase*120;$("btnPausa").textContent="⏸";
+ const op=OPPS[FASES[fase-1].opp];$("oppNome").textContent=op[0];$("oppNomeTopo").textContent=op[0];$("oppRosto").textContent=op[1];$("oppCabelo").textContent=op[2];$("oppMicro").textContent=op[3];
+ audio();ligarMusica();efeito("rodada");mostrar("jogo");$("chat").innerHTML="";fala("KELL .A DIZ",`Oi, amores! Fase ${fase}: ${FASES[fase-1].nome}! 🌸`);pose(0);atualizar();
  clearInterval(timer);clearInterval(spawn);clearInterval(chatT);
  timer=setInterval(()=>{if(pausado)return;tempo--;
-   const novaRodada=tempo>40?1:tempo>20?2:3;
-   if(novaRodada!==rodada){rodada=novaRodada;efeito("rodada");fala("BATALHA PK",`Rodada ${rodada}! ${rodada===3?"Última rodada, tudo ou nada! ⚡":"A Duda acelerou! ⚡"}`);eventoAte=Date.now()+8000}
-   // Duda pontua de verdade, mais forte a cada rodada; presentes dela voam pro lado dela
-   const ganhoDuda=Math.round((6+fase*3+rodada*7)*(0.6+Math.random()));
-   ptsDuda+=ganhoDuda;
-   if(tempo%3===0){const s=document.createElement("span");s.className="voa";s.textContent=["🎁","💜","⭐"][Math.floor(Math.random()*3)];s.style.right=(6+Math.random()*24)+"%";s.style.bottom="30%";$("palco").appendChild(s);setTimeout(()=>s.remove(),2400);efeito("duda");$("ladoDuda").classList.remove("ataqueD");void $("ladoDuda").offsetWidth;$("ladoDuda").classList.add("ataqueD");if(tempo%9===0)fala("DUDA OLIVEIRA DIZ","Meu grupo tá forte hoje! 💜")}
+   const nova=tempo>40?1:tempo>20?2:3;
+   if(nova!==rodada){rodada=nova;efeito("rodada");fala("BATALHA PK",`Rodada ${rodada}! ${rodada===3?"Última rodada, tudo ou nada! ⚡":"A adversária acelerou! ⚡"}`);eventoAte=Date.now()+8000}
+   if(tempo===10&&!viradaAvisada){viradaAvisada=true;efeito("foguete");fala("🔥 VIRADA FINAL","Últimos 10 segundos: pontos x3! Manda tudo, Grupo VIP!")}
+   if(Date.now()>=escudoAte){ptsOpp+=Math.round((6+fase*3+rodada*7)*(.6+Math.random()));
+     if(tempo%3===0){voa(["🎁","💜","⭐"][Math.floor(Math.random()*3)],0,true);efeito("opp");$("ladoOpp").classList.remove("ataqueD");void $("ladoOpp").offsetWidth;$("ladoOpp").classList.add("ataqueD");
+       if(tempo%9===0)fala(op[0].toUpperCase()+" DIZ","Meu grupo tá forte hoje! 💜")}}
    atualizar();if(tempo<=0)fimFase()},1000);
- spawn=setInterval(()=>{if(!pausado)voa(["🎁","❤️","🌸","⭐","👑"][Math.floor(Math.random()*5)],30)},1300);
- chatT=setInterval(()=>{if(!pausado)interagir()},5200);setTimeout(interagir,1600)}
+ spawn=setInterval(()=>{if(!pausado)voa(["🎁","❤️","🌸","⭐","👑","💎"][Math.floor(Math.random()*6)],30)},1250);
+ chatT=setInterval(()=>{if(!pausado)interagir()},5200);setTimeout(interagir,1500)}
 function fimFase(){clearInterval(timer);clearInterval(spawn);clearInterval(chatT);pararMusica();
- const meta=FASES[fase-1][1],venceu=pts>=meta&&pts>=ptsDuda;
- if(venceu&&fase>=prog){prog=Math.min(10,fase+1);localStorage.setItem("kellStreamerProg",prog)}
- efeito(venceu?"vitoria":"derrota");
- $("jogo").classList.add("hidden");$("fim").classList.remove("hidden");
- $("fimTitulo").textContent=venceu?(fase===10?"👑 KELL .A CAMPEÃ!":"🏆 Vitória na PK!"):"💪 Quase lá!";
- $("fimTxt").textContent=`Fase ${fase} — ${FASES[fase-1][0]}: Kell .A fez ${fmt(pts)} pontos, Duda fez ${fmt(ptsDuda)} e a live chegou a ${fmt(seg)} seguidores! ${venceu?"Grupo VIP orgulhoso de você! 🌸":"Manda mais presentes e tenta de novo!"}`;
- $("btnProxima").textContent=venceu&&fase<10?"▶ Próxima fase":"↻ Jogar de novo"}
-document.querySelectorAll(".acao").forEach(b=>b.onclick=()=>{if(pausado)return;const a=b.dataset.a;audio();efeito(a);combo=Math.min(5,combo+ (a==="presente"?1:0));$("ladoKell").classList.remove("ataque");void $("ladoKell").offsetWidth;$("ladoKell").classList.add("ataque");
- if(a==="coracao"){ganhar(15);voa("❤️",0);pose(2)}
+ const f=FASES[fase-1],venceu=pts>=f.meta&&pts>=ptsOpp;let premio=0;
+ if(venceu){premio=20+fase*2;S.diamantes+=premio;S.vitorias++;if(fase>=S.prog)S.prog=Math.min(20,fase+1);if(fase===20)desbloquear("campea")}
+ S.seguidores=Math.max(S.seguidores,seg);salvar();checarConq();efeito(venceu?"vitoria":"derrota");if(venceu)confete(30);
+ mostrar("fim");$("fimTitulo").textContent=venceu?(fase===20?"👑 KELL .A CAMPEÃ!":"🏆 Vitória na PK!"):"💪 Quase lá!";
+ $("fimTxt").textContent=`Fase ${fase} — ${f.nome}: Kell .A fez ${fmt(pts)} pontos, ${OPPS[f.opp][0]} fez ${fmt(ptsOpp)}, a live chegou a ${fmt(seg)} seguidores${venceu?` e você ganhou +${premio} diamantes 💎`:""}. ${venceu?"Grupo VIP orgulhoso de você! 🌸":"Manda mais presentes e tenta de novo!"}`;
+ $("rankingTxt").textContent="👑 Ranking Grupo VIP: 1º Rafa 🎁 • 2º Mel 💎 • 3º Luna ⭐ • 4º Téo ⚡";
+ $("btnProxima").textContent=venceu&&fase<20?"▶ Próxima fase":"↻ Jogar de novo";atualizarMenu()}
+document.querySelectorAll(".acao[data-a]").forEach(b=>b.onclick=()=>{if(pausado)return;const a=b.dataset.a;audio();efeito(a);if(a==="presente")combo=Math.min(5,combo+1);
+ $("ladoKell").classList.remove("ataque");void $("ladoKell").offsetWidth;$("ladoKell").classList.add("ataque");
+ if(a==="coracao"){likes++;S.coracoes++;salvar();ganhar(15);voa("❤️",0);pose(2)}
  if(a==="presente"){ganhar(40);voa("🎁",0);fala("KELL .A DIZ","Presente! Obrigada, amor! 🎁");pose(1)}
  if(a==="flor"){ganhar(25);voa("🌸",0);fala("KELL .A DIZ","Flor pra mim? Amei! 🌸");pose(2)}
  if(a==="danca"){ganhar(20);voa("🎵",0);fala("KELL .A DIZ","Bora dançar, gente! 💃");pose(1,3600)}});
-function montarFases(){$("fasesGrid").innerHTML="";$("progInfo").textContent="Progresso salvo: fase "+prog+" liberada";
- FASES.forEach((f,i)=>{const b=document.createElement("button");b.className="faseBtn"+(i+1>prog?" lock":"");
-  b.textContent=(i+1>prog?"🔒 ":"")+(i+1);b.onclick=()=>{if(i+1<=prog)iniciar(i+1)};$("fasesGrid").appendChild(b)})}
-$("btnPausa").onclick=()=>{pausado=!pausado;$("btnPausa").textContent=pausado?"▶ Continuar":"⏸ Pausar";if(pausado)pararMusica();else{audio();ligarMusica();efeito("clique")}};
-$("btnJogar").onclick=()=>iniciar(Math.min(prog,10));
-$("btnJogar").textContent="▶ ENTRAR NA LIVE — Fase "+Math.min(prog,10);
-$("btnFases").onclick=()=>{montarFases();$("menu").classList.add("hidden");$("fasesTela").classList.remove("hidden")};
-$("btnVoltar").onclick=()=>{$("fasesTela").classList.add("hidden");$("menu").classList.remove("hidden")};
-$("btnMenu").onclick=()=>{pararMusica();efeito("clique");$("fim").classList.add("hidden");$("menu").classList.remove("hidden");$("btnJogar").textContent="▶ ENTRAR NA LIVE — Fase "+Math.min(prog,10)};
-$("btnProxima").onclick=()=>{const meta=FASES[fase-1][1];iniciar(pts>=meta&&fase<10?fase+1:fase)};
+document.querySelectorAll("[data-esp]").forEach(b=>b.onclick=()=>{if(pausado)return;const e=b.dataset.esp;audio();
+ if(!(S.estoque[e]>0)){fala("LOJA VIP 🛍️","Sem estoque! Ganhe diamantes 💎 e compre na Loja VIP.");efeito("derrota");return}
+ S.estoque[e]--;salvar();efeito(e==="estrela"?"presente":e);
+ if(e==="foguete"){pts+=350;voa("🚀",0);fala("KELL .A DIZ","Foguete da virada! 🚀🔥");pose(1)}
+ if(e==="leao"){pts+=1000;seg+=300;voa("🦁",0);confete(18);fala("KELL .A DIZ","LEÃO PREMIUM! Obrigada, Grupo VIP! 🦁👑");pose(1,3600)}
+ if(e==="escudo"){escudoAte=Date.now()+8000;voa("🛡️",0);fala("KELL .A DIZ","Escudo VIP ativado! 🛡️")}
+ if(e==="estrela"){estrelaAte=Date.now()+10000;voa("⭐",0);fala("KELL .A DIZ","Vale x3! Manda tudo agora! ⭐")}
+ atualizar()});
+$("btnPausa").onclick=()=>{pausado=!pausado;$("btnPausa").textContent=pausado?"▶":"⏸";if(pausado)pararMusica();else{audio();ligarMusica();efeito("clique")}};
+$("btnJogar").onclick=()=>iniciar(Math.min(S.prog,20));
+$("btnProxima").onclick=()=>{const f=FASES[fase-1];iniciar(pts>=f.meta&&pts>=ptsOpp&&fase<20?fase+1:fase)};
+$("btnCompartilhar").onclick=async()=>{const texto=`🏆 Kell .A 🌸 venceu a batalha PK no jogo presente premium! Fase ${fase}: ${fmt(pts)} pontos. Joga aqui: https://vanderlei3838.github.io/jogo-kelly-streamer/?v=3`;
+ try{if(navigator.share)await navigator.share({title:"Kell .A 🌸 Streamer",text:texto});else{await navigator.clipboard.writeText(texto);$("btnCompartilhar").textContent="✓ Texto copiado!"}}catch(e){}};
 let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").classList.remove("hidden")});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;$("btnInstalar").classList.add("hidden")}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=2").catch(()=>{});
+atualizarMenu();atualizarEstoque();
+if(S.abriu){mostrar("menu")}else{mostrar("presente")}
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
 </script></body></html>
